@@ -12,8 +12,8 @@ enableToc: true
 tags:
   - skills
 created: 2026-11-10
-modified: 2026-11-11
-date: 2026-11-11
+modified: 2026-11-21
+date: 2026-11-21
 ---
 
 ### install
