@@ -14,8 +14,8 @@ enableToc: true
 tags:
   - skills
 created: 2026-12-08
-modified: 2026-12-08
-date: 2026-12-08
+modified: 2026-12-13
+date: 2026-12-13
 ---
 
 ### install
@@ -101,6 +101,18 @@ The 6 tasks (47 assertions) test orthogonal real-world coding & agentic invarian
 
 ### Step 5 — Post-Soak Retirement
 After 1–2 weeks of clean production logs (zero tool-call regressions, acceptable latency), remove the retired model entry from `llama-swap`, delete its orphaned `.gguf` files, and log the reclaimed disk space.
+
+---
+
+## 3. Local Batch & Agentic Harness Discipline (Thin-Harness Harvest-First Pattern)
+
+Sparse MoE models (`30B–35B` total, `~3B` active, `40k` context on consumer VRAM) excel at structured synthesis and dossier research, but stall or loop inside heavy IDE harnesses whose 15k–20k-token system prompts trigger auto-compaction cycles.
+
+When running recurring unattended batch jobs on local `llama-server` / `llama-swap`:
+1. **Harvest Deterministically in Code First**: Run read-only CLIs (`twg`, `gws`, `git`, local `ai-memory` HTTP) in Node/Python before calling the LLM; pass a lean ~400-token system prompt + bounded grounded evidence bundle instead of letting the local model drive multi-hop tool discovery.
+2. **Budget for Reasoning Tokens**: Set `max_tokens >= 8192` on reasoning MoE models (`Qwen4-35B`, `Qwen3.6-35B`); tight limits (`<= 3500`) exhaust the budget inside `<think>` and return empty `content` (`finish_reason: length`).
+3. **Check `/slots` + Bounded Retry**: Poll `/upstream/<model>/slots` until idle before firing sequential batch items (`--parallel 1`), and retry once on empty/truncated content with 75% trimmed context and an explicit brevity instruction.
+4. **Skip by `evidence_hash`, Not Static Flags**: Hash the harvested evidence bundle (`sha256`) and skip the local inference call only when unchanged.
 
 ---
 
