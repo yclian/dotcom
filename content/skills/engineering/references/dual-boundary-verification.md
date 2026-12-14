@@ -7,8 +7,8 @@ enableToc: true
 tags:
   - skills
 created: 2026-10-18
-modified: 2026-11-25
-date: 2026-11-25
+modified: 2026-12-14
+date: 2026-12-14
 ---
 
 > Part of the **[engineering](/skills/engineering/)** skill.
@@ -289,6 +289,20 @@ export function runStoreSuite(name, makeStore) {
   });
 }
 ```
+
+---
+
+## 7. UAT Evidence Protocol (Proving Manual UAT Happened)
+
+Never mark a manual UAT checklist item "passed" on memory or `HTTP 200` responses alone (frameworks like Next.js Server Actions log handled `{ ok: false, error }` failures as `POST 200`). Require **three verifiable evidence streams** before signing off a UAT run:
+
+1. **Structured Server Action Failure Logs (`[action:fail]`):**
+   - Every Server Action or API handler returning a handled failure (`{ ok: false, error }`) MUST emit a structured `[action:fail] <actionName>: <message>` warning so log scans never confuse a handled error with success.
+   - Scan dev/runtime logs for `0` unexpected `[action:fail]` lines, `0` unhandled `HTTP 500` responses, and `0` `[browser] Uncaught Error` / hydration mismatches.
+2. **Immutable DB Audit Rows (Strongest Oracle):**
+   - Query the real database's audit/ledger tables for the UAT time window (e.g., status history, location history, AI usage logs, order/sync tables, admin audit logs) and assert that every UAT scenario produced the expected state transition and `0` unresolved sync failures.
+3. **Machine-Generated UAT Evidence Receipt:**
+   - Provide a repeatable read-only script (e.g. `scripts/uat/verify-uat-evidence.mjs --hours=24 --log=<dev.log>`) that outputs a Markdown receipt summarizing DB audit counts + server log health, ready to paste into the repo's UAT run log or PR description.
 
 ---
 
