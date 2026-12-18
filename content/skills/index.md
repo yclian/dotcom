@@ -3,8 +3,8 @@ title: skills
 description: Reusable AI agent skills, operational runbooks, and local decision engines.
 publish: true
 enableToc: false
-modified: 2026-12-15
-date: 2026-12-15
+modified: 2026-12-18
+date: 2026-12-18
 ---
 
 A collection of reusable AI agent skills, operational runbooks, and local decision engines built for daily engineering, inbox triage, and personal workflow automation.
@@ -29,6 +29,7 @@ npx skills add https://github.com/yclian/skills.git --skill <skill-name>
 | :--- | :--- | :--- |
 | [antigravity-extras](/skills/antigravity-extras/) | Operational tribal knowledge, hidden internals, quirks, and runbooks for Google Antigravity / Antigravity 2.0 that the assistant does not natively know about itself. Covers persistent scheduled tasks (sidecars), browser automation (/browser) CDP boot-up and security quirks, application runtime lifecycle, profile architectures, and process quirks. | `npx skills add https://github.com/yclian/skills.git --skill antigravity-extras` |
 | [calendar-tbd-recommender](/skills/calendar-tbd-recommender/) | Automatically scans Google Calendar for upcoming events with placeholder locations (TBD, TBC, ???, or blank), analyzes meeting format and travel context (flights/transits), matches against a curated taste graph of venues, and generates contextual recommendations. Can patch confirmed venues directly back to the calendar. | `npx skills add https://github.com/yclian/skills.git --skill calendar-tbd-recommender` |
+| [dossier](/skills/dossier/) | Generic Signal -> Dossier -> Action workflow contract across work execution, research, investment theses, learning mastery (WSET L3, Nuclear, Quantum, Language), and editorial publishing. Use when creating, compiling, auditing, or upgrading a living Markdown dossier in Oxana, wiring a new domain into Oxana/Mastery Spar or weekly-social-dispatch, or enforcing work vs. personal confidentiality scopes, evidence_hash idempotency, ripeness scoring, and Stretch CTAs. | `npx skills add https://github.com/yclian/skills.git --skill dossier` |
 | [engineering](/skills/engineering/) | Core software engineering, coding, testing, git workflow, resilience, and architecture standards grounded by YC Lian. Use when writing or refactoring code, designing tests (Dual-Boundary / Reality-and-Oracle Verification), making git commits, merging branches or preparing PRs (Conventional Commits, Jira refs, squashing granular commits by category), structuring modules/packages, building resilient cloud/serverless integrations or scheduled (Hermes cron) jobs, or writing architecture docs (ARCH.md, DATAFLOW.md, ADRs) and implementation plans. | `npx skills add https://github.com/yclian/skills.git --skill engineering` |
 | [fleet-restic-backup](/skills/fleet-restic-backup/) | Architecture, pre-hook orchestration, and operational runbook for multi-node encrypted backups across mixed-OS fleets (Linux, Windows, macOS) into a unified, deduplicated restic repository. | `npx skills add https://github.com/yclian/skills.git --skill fleet-restic-backup` |
 | [gcloud-remote-auth](/skills/gcloud-remote-auth/) | Re-authenticate Google Cloud CLI (`gcloud`) and Application Default Credentials (ADC) in remote, SSH, container, or headless sessions where the agent shell has no interactive stdin. Use when `/gcloud-remote-auth` is invoked, when the user asks for a gcloud login link, or whenever `gcloud`, `bq`, `dataform`, Terraform, or Google Cloud SDKs fail with expired credentials, `Reauthentication required`, or `DefaultCredentialsError`. | `npx skills add https://github.com/yclian/skills.git --skill gcloud-remote-auth` |
