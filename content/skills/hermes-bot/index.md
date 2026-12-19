@@ -12,8 +12,8 @@ enableToc: true
 tags:
   - skills
 created: 2026-12-09
-modified: 2026-12-13
-date: 2026-12-13
+modified: 2026-12-19
+date: 2026-12-19
 ---
 
 ### install
@@ -30,8 +30,8 @@ Production playbook for building, hardening, optimizing, and troubleshooting **N
 
 | Task | Reference |
 | :--- | :--- |
-| Splitting bots vs. Forum Topics, BotFather rotation, single-user lockdown, `command_menu` capping, multi-profile `.env` script hygiene | [references/telegram.md](/skills/hermes-bot/references/telegram) |
-| `hermes profile create --clone` gotchas, `scripts/` symlinks, `.no-bundled-skills`, `gateway migrate --multiplex`, detached vs. supervised restarts | [references/profiles-and-gateway.md](/skills/hermes-bot/references/profiles-and-gateway) |
+| Splitting bots vs. Forum Topics, BotFather rotation, single-user lockdown, `command_menu` capping, zero-token plugin slash commands (`ctx.register_command`), multi-profile `.env` script hygiene | [references/telegram.md](/skills/hermes-bot/references/telegram) |
+| `hermes profile create --clone` gotchas, `scripts/` symlinks, reversible `skills.disabled/` pruning & `.no-bundled-skills`, `gateway migrate --multiplex`, `setsid` restarts & zero-patch online greeting | [references/profiles-and-gateway.md](/skills/hermes-bot/references/profiles-and-gateway) |
 | Fixing 5–20 turn slow replies on local LLMs, Turn-1 `SOUL.md` shortcuts, `<1s` deterministic CLI reflexes, `--no-agent` vs. overnight batch crons, model tiering | [references/performance-and-crons.md](/skills/hermes-bot/references/performance-and-crons) |
 | 30-second triage for silent/slow bots (`gateway_state.json`, `gateway.log`, `state.db` tool-call trajectory, `>3` turn scorecard) | [references/troubleshooting.md](/skills/hermes-bot/references/troubleshooting) |
 | Automated read-only health, security, skill-bloat & latency audit | [scripts/audit_hermes.py](https://github.com/yclian/skills/blob/master/hermes-bot/scripts/audit_hermes.py) |
