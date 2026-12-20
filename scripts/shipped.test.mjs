@@ -4,6 +4,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import {
+  DEFAULT_LEDGER_PATH,
   oembedHtmlToMarkdown,
   sanitizeProse,
   renderTimelineMarkdown,
@@ -167,5 +168,81 @@ describe("shipped.mjs closed-loop feedback tap", () => {
     })
     assert.match(entry, /^- `2026-12-20` \[x\] https:\/\/x\.com\/yclian\/status\/1 - A+\.\.\.$/)
     assert.ok(entry.length < 220)
+  })
+
+  it("hardening: rejects invalid --date, rejects bad --tags, and skips ledger when DEFAULT_LEDGER_PATH is empty", async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "shipped-harden-"))
+    const outDir = path.join(tmp, "timeline")
+    try {
+      // No hardcoded personal path leak in DEFAULT_LEDGER_PATH when env var unset
+      if (!process.env.DOTCOM_LEDGER_PATH) {
+        assert.equal(DEFAULT_LEDGER_PATH, "")
+      }
+
+      // Invalid --date (path traversal & newline injection)
+      await assert.rejects(
+        () =>
+          runShipped({
+            linkedin: true,
+            text: "Valid post body.",
+            date: "../../etc/passwd",
+            "out-dir": outDir,
+            ledger: "",
+          }),
+        /Invalid --date/,
+      )
+      await assert.rejects(
+        () =>
+          runShipped({
+            linkedin: true,
+            text: "Valid post body.",
+            date: "2026-12-20\nevil: true",
+            "out-dir": outDir,
+            ledger: "",
+          }),
+        /Invalid --date/,
+      )
+
+      // Bad --tags (colon / newline / space injection)
+      await assert.rejects(
+        () =>
+          runShipped({
+            linkedin: true,
+            text: "Valid post body.",
+            date: "2026-12-20",
+            tags: "valid,bad:colon",
+            "out-dir": outDir,
+            ledger: "",
+          }),
+        /Invalid tag/,
+      )
+      await assert.rejects(
+        () =>
+          runShipped({
+            linkedin: true,
+            text: "Valid post body.",
+            date: "2026-12-20",
+            tags: "valid,line\nbreak",
+            "out-dir": outDir,
+            ledger: "",
+          }),
+        /Invalid tag/,
+      )
+
+      // Empty ledger skips append cleanly without throwing
+      const res = await runShipped({
+        linkedin: true,
+        text: "Clean post with empty ledger.",
+        date: "2026-12-20",
+        tags: "systems,ai_ops",
+        "out-dir": outDir,
+        ledger: "",
+      })
+      assert.equal(fs.existsSync(res.filePath), true)
+      assert.equal(res.ledgerResult.updated, false)
+      assert.equal(res.ledgerResult.reason, "ledger_unconfigured")
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true })
+    }
   })
 })

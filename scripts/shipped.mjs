@@ -25,9 +25,10 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 export const DEFAULT_TIMELINE_DIR = path.resolve(__dirname, "..", "content", "timeline")
-export const DEFAULT_LEDGER_PATH =
-  "C:\\Users\\yclian\\Documents\\Oxana\\Commitments\\Building\\2026-09 WWW\\Editorial Dossier & Calibration Ledger.md"
+export const DEFAULT_LEDGER_PATH = process.env.DOTCOM_LEDGER_PATH || ""
 export const TWITTER_OEMBED_ENDPOINT = "https://publish.twitter.com/oembed"
+const SAFE_DATE_RE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/
+const SAFE_TAG_RE = /^[a-z0-9_-]+$/i
 
 /**
  * Format a Date as an ISO-8601 timestamp in SGT (+08:00).
@@ -131,6 +132,7 @@ export async function fetchTweetOembed(tweetUrl, fetchImpl = fetch) {
   const endpoint = `${TWITTER_OEMBED_ENDPOINT}?url=${encodeURIComponent(tweetUrl)}&omit_script=true`
   const res = await fetchImpl(endpoint, {
     headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(10_000),
   })
   if (!res.ok) {
     throw new Error(`Twitter oEmbed request failed (${res.status} ${res.statusText || ""})`.trim())
@@ -192,7 +194,7 @@ export function collectTags(body, explicitTags = []) {
       .trim()
       .replace(/^#/, "")
       .toLowerCase()
-    if (clean && !seen.has(clean)) {
+    if (clean && SAFE_TAG_RE.test(clean) && !seen.has(clean)) {
       seen.add(clean)
       out.push(clean)
     }
@@ -254,7 +256,10 @@ export function formatCalibrationEntry({ date, source, sourceUrl, body }) {
  * Editorial Dossier & Calibration Ledger (or append to EOF if heading absent).
  */
 export function appendCalibrationEntry(ledgerPath, entryLine) {
-  if (!ledgerPath || !fs.existsSync(ledgerPath)) {
+  if (!ledgerPath) {
+    return { updated: false, reason: "ledger_unconfigured" }
+  }
+  if (!fs.existsSync(ledgerPath)) {
     return { updated: false, reason: "ledger_missing" }
   }
   const raw = fs.readFileSync(ledgerPath, "utf-8")
@@ -321,9 +326,19 @@ export async function runShipped(opts, { fetchImpl = fetch } = {}) {
   const explicitTags = opts.tags
     ? opts.tags
         .split(",")
-        .map((s) => s.trim())
+        .map((s) => s.trim().replace(/^#/, ""))
         .filter(Boolean)
     : []
+  for (const tag of explicitTags) {
+    if (!SAFE_TAG_RE.test(tag)) {
+      throw new Error(`Invalid tag "${tag}". Tags must match /^[a-z0-9_-]+$/i`)
+    }
+  }
+
+  const date = opts.date || formatSgtIso(new Date())
+  if (!SAFE_DATE_RE.test(date) || !/^\d{4}-\d{2}-\d{2}$/.test(date.slice(0, 10))) {
+    throw new Error(`Invalid --date "${date}". Expected YYYY-MM-DD or ISO-8601 timestamp`)
+  }
 
   let source
   let sourceUrl = opts.url || ""
@@ -345,7 +360,6 @@ export async function runShipped(opts, { fetchImpl = fetch } = {}) {
     body = oembed.markdown
   }
 
-  const date = opts.date || formatSgtIso(new Date())
   const year = date.slice(0, 4)
   const ymd = date.slice(0, 10)
   const title = opts.title ? sanitizeProse(opts.title) : deriveTitle(body)
