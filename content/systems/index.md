@@ -16,7 +16,7 @@ tags:
 
 Frameworks, runtimes, and organizational charts rotate every few years. The failure modes of human judgment, coupled systems, and incentives do not.
 
-These principles distill fifteen years of notes across epistemology, probability, system dynamics, and engineering management into a living operating canon.
+These principles distill fifteen years of notes across epistemology, probability, system dynamics, and engineering management into a living operating canon. They hold whether or not anyone is in the room. How I act toward the people in these systems lives in [maxims](/maxims/).
 
 ---
 
@@ -126,7 +126,7 @@ Incentives and leverage finish the job. A cost-plus contract rewards contractors
 
 G.W.F. Hegel saw progress as the working through of internal contradictions rather than polite agreement. John Stuart Mill argued that even a true belief becomes dead dogma unless it is regularly forced to defend itself against earnest dissent. Yet as Edmund Burke, Friedrich Nietzsche, and Slavoj Žižek each recognized from different angles, critique cannot become an excuse for paralysis: once a decision is reached, you must act and carry existing reality forward.
 
-Whenever someone in a meeting says "we need to reach consensus before we move," I get nervous. As Eric Schmidt once shared about how Google thought about decisions, consensus is not everyone agreeing with each other; it is everyone agreeing to find the best idea. That only happens when people feel an obligation to dissent and put real alternatives on the table, and when the team has the backbone to commit fully once the call is made.
+Whenever someone in a meeting says "we need to reach consensus before we move," I get nervous. As Eric Schmidt once shared about how Google thought about decisions, consensus is not everyone agreeing with each other; it is everyone agreeing to find the best idea. That only happens when people feel an obligation to dissent and put real alternatives on the table, and when the team has the backbone to commit fully once the call is made. In practice I put it to people in three words: [disagree, then commit](/maxims/#5-disagree-then-commit).
 
 Driving progression over perfection also means respecting what it actually takes to move a living organization. Anyone who has spent time in technology knows that the job of IT is really change management, which is largely system and data migration throughout. Designing a clean target architecture on a whiteboard takes an afternoon; your actual speed of change depends on how well you transition people, habits, and live data off the bridge you are still standing on.
 
@@ -140,18 +140,14 @@ You cannot "go big" every single day on pure adrenaline and hourly dopamine. As 
 
 Recently someone in a community chat asked me how to get real value out of autonomous AI agents. My answer was simple: step one is knowing your own habits. Automation without a tested personal habit just magnifies chaos, whereas turning an existing habit autonomous across your ledger, calendar, and work lets your life compound effortlessly.
 
-The same structural lens applies when leading people. A person's performance is shaped first by the environment and clarity their manager creates, so fix the environment and give honest, fact-based feedback before blaming the individual.
-
-And while warmth and likeability naturally keep doors open in life, so there is never a reason to be abrasive, being liked can never be the goal of leadership when hard standards have to be upheld.
+The same lens applies to people: their performance is shaped first by the environment they work in. What that means for how I lead is in [maxims](/maxims/#ii-downward).
 
 ---
 
 #### 11. understand causality and participate fully
 
-> **Understand causal mechanics to free yourself from hope, fear, and imagination. Be a participant with total integrity, not an outsider with expectations.**
+> **Understand causal mechanics to free yourself from hope, fear, and imagination, then act inside reality rather than wishing it were different.**
 
-Baruch Spinoza observed that hope and fear cannot exist without each other: both arise when we are ignorant of how causes actually work and project our imagination onto uncertain outcomes. Albert Camus and Jean-Paul Sartre called for lucid participation in the world without bad faith, owning our choices inside reality rather than wishing it were different.
-
-Back in 2019, during a leadership retreat in Yilan, a simple realization stayed with me: if I want a team, a culture, or a system to be a certain way, I have to be a participant living it with integrity, not an outsider standing on the sideline expecting it from others.
+Baruch Spinoza observed that hope and fear cannot exist without each other: both arise when we are ignorant of how causes actually work and project our imagination onto uncertain outcomes. Albert Camus and Jean-Paul Sartre called for lucid participation in the world without bad faith, owning our choices inside reality rather than wishing it were different. (What that asks of me among people is a maxim: [participate, do not expect](/maxims/#6-participate-do-not-expect).)
 
 When you take the trouble to understand the causal mechanics of a system, its capacity limits, its failure modes, and its tail risks, you stop hoping a fragile deployment will magically hold together and you stop fearing volatility. You set your pre-committed boundaries in advance, step into the arena as a participant, and when a day or an experiment goes sideways, you take Sartre's reminder to heart: there is only one day left, always starting over; it is given to us at dawn and taken away from us at dusk.
