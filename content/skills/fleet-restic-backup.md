@@ -222,7 +222,7 @@ See [`scripts/`](https://github.com/yclian/skills/tree/master/fleet-restic-backu
 
 **in this collection**
 
-- [antigravity-extras](/skills/antigravity-extras/) - Operational tribal knowledge, hidden internals, quirks, and runbooks for Google Antigravity / Antigravity 2.0 that the assistant does not natively know about itself. Covers persistent scheduled tasks (sidecars), browser automation (/browser) CDP boot-up and security quirks, application runtime lifecycle, profile architectures, and process quirks.
+- [antigravity-extras](/skills/antigravity-extras/) - Operational tribal knowledge, hidden internals, quirks, and runbooks for Google Antigravity / Antigravity 2.0 that the assistant does not natively know about itself. Covers persistent scheduled tasks (sidecars), browser automation (/browser) CDP boot-up and security quirks, application runtime lifecycle, profile architectures, conversation/profile syncing and merging, and process quirks.
 
 **external references & similar skills**
 
