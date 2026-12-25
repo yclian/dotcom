@@ -3,8 +3,8 @@ title: skills
 description: Reusable AI agent skills, operational runbooks, and local decision engines.
 publish: true
 enableToc: false
-modified: 2026-12-24
-date: 2026-12-24
+modified: 2026-12-25
+date: 2026-12-25
 ---
 
 A collection of reusable AI agent skills, operational runbooks, and local decision engines built for daily engineering, inbox triage, and personal workflow automation.
