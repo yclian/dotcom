@@ -18,6 +18,9 @@ Frameworks, runtimes, and organizational charts rotate every few years. The fail
 
 These principles distill fifteen years of notes across epistemology, probability, system dynamics, and engineering management into a living operating canon. They hold whether or not anyone is in the room. How I act toward the people in these systems lives in [maxims](/maxims/).
 
+Companion essays:
+- [memory](/systems/memory) - the four-layer memory hierarchy (hot rules, warm episodic logs, cool ontology, cold playbooks).
+
 ---
 
 ### i. epistemology & judgment
@@ -102,7 +105,7 @@ In *The Direction of Time*, Hans Reichenbach distinguished between psychological
 
 Eleven seconds on a rollercoaster feels completely different to the person riding it than to the person waiting on the platform. Everyone's inner clock is warped by emotion, stress, and recency. Compare that to a basketball game: two spectators might disagree on how long the fourth quarter felt, or even on the exact wall-clock minute a foul happened, but nobody can disagree on the observable causal order of which basket was scored first.
 
-When we run an incident post-mortem or sit down on Friday afternoon for a retrospective, human memory is a terrible witness. We remember the loud Tuesday argument and forget the three quiet Wednesday commits that solved the underlying problem. Before making a judgment, always reconstruct the sequence from the commit graph, the timestamps, and the ledger, never from recollection.
+When we run an incident post-mortem or sit down on Friday afternoon for a retrospective, human memory is a terrible witness. We remember the loud Tuesday argument and forget the three quiet Wednesday commits that solved the underlying problem. Before making a judgment, always reconstruct the sequence from the commit graph, the timestamps, and the ledger, never from recollection. How I separate fleeting context, episodic logs, and curated ontology across tools is in [memory](/systems/memory).
 
 ---
 
