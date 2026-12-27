@@ -63,7 +63,7 @@ Because Hot memory is injected into attention on every turn, it must stay short 
 
 ### 2. warm memory (shared episodic bus)
 
-Warm memory captures what happened: session observations, project timelines, handoffs, and searchable recall across tools. It is chronological, fluid, and noisy by design.
+Warm memory captures what happened: session observations, project timelines, memory MCP servers, handoffs, and searchable recall across tools. It is chronological, fluid, and noisy by design.
 
 You do not read Warm memory cover to cover. You query it on demand to reconstruct causal order, resume in-flight work, or mine raw lessons before they fade.
 
@@ -71,9 +71,11 @@ You do not read Warm memory cover to cover. You query it on demand to reconstruc
 
 Cool memory is the missing middle between noisy episodic logs and rigid scripts. It is your **ontology**: the definitions, collections, architectural decisions, mental models, and living dossiers that represent verified truth.
 
-This is where Obsidian belongs. Following Steph Ango's [File over app](https://stephango.com/file-over-app) principle, storing Cool ontology in plain local Markdown ensures that ground truth outlives every SaaS vendor, AI chat interface, and plugin ecosystem plugged into it. Models and reflection perform the extraction work. Human-curated Markdown holds the canonical state, and deterministic scripts or downstream agents read from it reliably.
+This is where Obsidian belongs. Following Steph Ango's [File over app](https://stephango.com/file-over-app) principle, plain local Markdown often starts as a practical defense against vendor lock-in and tool bloat. Once LLMs arrive, it becomes decisive: open files let models and reflection perform extraction while human-curated Markdown holds the canonical state, and deterministic scripts or downstream agents read from it reliably.
 
-Cool memory changes slowly, compounds over years, and rejects transient machine noise.
+These four layers are logical boundaries rather than separate apps. One Obsidian vault can hold raw web clippings, weekly logs, and AI-generated workbench drafts alongside human-written principles, provided raw intake and generated staging remain structurally separated from verified Cool truth.
+
+Cool memory changes slowly, compounds over years, and rejects unreviewed noise.
 
 ### 4. cold memory (portable playbooks and co-memory)
 
