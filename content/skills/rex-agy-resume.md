@@ -1,16 +1,18 @@
 ---
 title: rex-agy-resume
-description: Configure exact per-pane auto-resume for Antigravity CLI (agy)
-  inside Superlogical's Rex terminal multiplexer using Rex's OSC 7577 Program
-  Resume Protocol, a cross-platform agy lifecycle hook, and a resume.trust.agy
-  rule in init.lua - without needing a Rex extension.
+description: DEPRECATED (2026-12-30) - folded into the rex-extras skill
+  (rex-extras/references/agy-resume.md); install rex-extras instead. Configure
+  exact per-pane auto-resume for Antigravity CLI (agy) inside Superlogical's Rex
+  terminal multiplexer using Rex's OSC 7577 Program Resume Protocol, a
+  cross-platform agy lifecycle hook, and a resume.trust.agy rule in init.lua -
+  without needing a Rex extension.
 publish: true
 enableToc: true
 tags:
   - skills
 created: 2026-12-29
-modified: 2026-12-29
-date: 2026-12-29
+modified: 2026-12-30
+date: 2026-12-30
 ---
 
 ### install
@@ -20,6 +22,12 @@ npx skills add https://github.com/yclian/skills.git --skill rex-agy-resume
 ```
 
 ---
+
+> **Deprecated (2026-12-30): folded into [`rex-extras`](/skills/rex-extras/).** The same guide now
+> lives at [`rex-extras/references/agy-resume.md`](../rex-extras/references/agy-resume.md), with the
+> hook at `rex-extras/scripts/agy-osc7577-hook.py`. Install `rex-extras` instead. This folder stays
+> for existing installs and will be removed in 2027.W05 (week of 2027-02-01). Your copied hook in
+> `~/.gemini/config/` and your `init.lua` rule keep working; nothing to change.
 
 Superlogical's **Rex** multiplexer ships built-in resume rules for `claude`, `codex`, `gemini`, `opencode`, etc., but not `agy` yet. Using a plain `detect = true` + `agy --continue` rule breaks when two `agy` panes share the same working directory (both resume the same most-recent conversation).
 
